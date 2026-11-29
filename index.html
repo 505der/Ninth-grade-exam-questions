@@ -1,1 +1,194 @@
-
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبارات تاسع — الأكاديمي الحديث</title>
+<style>
+:root{--bg:#f2f6fa;--card:#fff;--ink:#12213f;--mut:#5d6b84;--acc:#0f766e;--acc2:#e3f4f1;--ok:#15803d;--okb:#dcfce7;--bad:#b91c1c;--badb:#fee2e2;--line:#d8e0ea;color-scheme:light}
+[data-theme=dark]{--bg:#0e1626;--card:#17223a;--ink:#e8edf6;--mut:#9aa8c0;--acc:#5eead4;--acc2:#123a3c;--ok:#86efac;--okb:#12361f;--bad:#fca5a5;--badb:#4a1b1b;--line:#2b3856;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px}
+button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:28px 18px 34px;background:linear-gradient(135deg,#0f766e,#1d4ed8);color:#fff;border-radius:0 0 28px 28px}
+.hero h1{margin:0 0 4px;font-size:1.5rem;line-height:1.4}.hero p{margin:0 0 10px;opacity:.9}
+.stat{display:inline-block;background:#ffffff26;border-radius:20px;padding:2px 12px;font-size:.9rem}
+.art{width:120px;flex:none}
+.tg{position:absolute;top:10px;left:10px;background:#ffffff26;border:0;color:#fff;padding:6px 10px}
+main{max-width:720px;margin:0 auto;padding:18px 14px 40px}
+h2{font-size:1.1rem;margin:18px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sub{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:right;padding:12px;border-width:2px}
+.sub i{font-style:normal;font-size:1.5rem;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:4px}
+.sub small{color:var(--mut)}.sub.on{border-color:var(--acc);background:var(--acc2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+label{display:block;font-weight:600;margin:10px 0 4px}
+select{width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{flex:1;min-width:70px}
+.seg .on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.main{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700;padding:13px;width:100%}
+[data-theme=dark] .main,[data-theme=dark] .seg .on{color:#06302e}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mut);font-size:.9rem}
+.ic{padding:4px 10px}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--acc)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.dot{width:34px;height:34px;padding:0;border-radius:50%;font-size:.85rem}
+.dot.cur{border-color:var(--acc);border-width:2px}.dot.ok{background:var(--okb)}.dot.no{background:var(--badb)}.dot.sel{background:var(--acc2)}
+.q{font-size:1.2rem;font-weight:700;margin:4px 0 14px}
+.opt{display:block;width:100%;text-align:right;margin-bottom:10px;padding:13px 14px}
+.opt.sel{border-color:var(--acc);background:var(--acc2)}.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.no{border-color:var(--bad);background:var(--badb)}
+.row{display:flex;gap:10px}.row button{flex:1}.row .main{flex:2}
+.c{text-align:center}.lnk{border:0;background:none;color:var(--mut);text-decoration:underline}
+.ring{display:block;margin:6px auto}.ring text{font:800 28px Cairo,Tahoma,sans-serif;fill:var(--ink)}
+.msg{text-align:center;font-weight:700;font-size:1.1rem}.cnt{text-align:center;color:var(--mut)}
+.rv{border-top:1px solid var(--line);padding:10px 0}.rv p{margin:2px 0}.bd{color:var(--bad)}.gd{color:var(--ok)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const D={
+"الرياضيات":{
+"الجبر":{
+"الجذور التربيعية":[["√81 = ؟","9","8","7","81"],["√2 × √8 = ؟","4","10","16","2"]],
+"المعادلات":[["حل المعادلة 3س − 5 = 10:","س = 5","س = 3","س = 15","س = 1"],["حل المعادلة س² = 25:","س = ±5","س = 5 فقط","س = 12.5","س = ±25"]],
+"المتطابقات":[["(س + 3)² = ؟","س² + 6س + 9","س² + 9","س² + 3س + 9","س² + 6س + 6"],["(أ − ب)(أ + ب) = ؟","أ² − ب²","أ² + ب²","أ² − 2أب + ب²","أ² + 2أب + ب²"]]},
+"الهندسة":{
+"المثلث":[["مجموع زوايا المثلث الداخلية:","180°","90°","360°","270°"],["في المثلث متساوي الساقين زاويتا القاعدة:","متساويتان","متتامتان","متكاملتان","قائمتان"]],
+"الدائرة":[["الزاوية المحيطية المقابلة لقطر تساوي:","90°","60°","180°","45°"],["الزاوية المحيطية تساوي … الزاوية المركزية المشتركة معها في القوس:","نصف","ضعف","ثلث","مثل"]],
+"نظرية فيثاغورث":[["مثلث قائم ضلعاه 3 و 4 فيكون وتره:","5","7","6","12"],["مثلث قائم ضلعاه 6 و 8 فيكون وتره:","10","14","12","48"]]}},
+"الفيزياء":{
+"الكهرباء":{
+"التيار والمقاومة":[["وحدة قياس شدة التيار الكهربائي:","الأمبير","الفولت","الأوم","الواط"],["وحدة قياس المقاومة الكهربائية:","الأوم","الأمبير","الجول","النيوتن"]],
+"قانون أوم":[["في قانون أوم: فرق الكمون = شدة التيار × ؟","المقاومة","الاستطاعة","الزمن","الشحنة"],["فرق الكمون 12 فولت والمقاومة 4 أوم، فشدة التيار:","3 أمبير","48 أمبير","8 أمبير","0.5 أمبير"]],
+"التوصيل":[["في التوصيل على التسلسل شدة التيار:","ثابتة في كل الأجزاء","تتوزع بين الفروع","تساوي صفرًا","تتضاعف"],["في التوصيل على التفرع فرق الكمون بين طرفي كل فرع:","متساوٍ","مختلف","معدوم","يتضاعف"]]},
+"الضوء":{
+"الانعكاس":[["زاوية السقوط تساوي دائمًا:","زاوية الانعكاس","ضعف زاوية الانعكاس","زاوية الانكسار","90°"],["صورة الجسم في المرآة المستوية:","وهمية معتدلة","حقيقية مقلوبة","حقيقية معتدلة","وهمية مقلوبة"]],
+"الانكسار والعدسات":[["العدسة المحدبة:","مجمِّعة","مفرِّقة","عاكسة","ماصّة"],["سبب انكسار الضوء عند انتقاله إلى وسط آخر:","تغيّر سرعته","تغيّر لونه","فقدان طاقته","تغيّر كتلته"]]}},
+"الكيمياء":{
+"الذرة والجدول الدوري":{
+"الذرة":[["الجسيم موجب الشحنة في الذرة:","البروتون","الإلكترون","النيوترون","الأيون"],["العدد الذري يساوي عدد:","البروتونات","النيوترونات","الذرات","الجزيئات"]],
+"الجدول الدوري":[["الرمز الكيميائي للحديد:","Fe","Ir","Fi","H"],["عناصر المجموعة الثامنة تسمى الغازات:","النبيلة","الحارقة","الهالوجينية","القلوية"]]},
+"المركبات":{
+"الأحماض والأسس":[["محلول رقمه الهيدروجيني pH = 3 يكون:","حمضيًا","قاعديًا","متعادلًا","ملحيًا"],["ورقة دوّار الشمس الزرقاء تتحول في الحمض إلى:","الأحمر","الأخضر","الأصفر","لا تتغير"]],
+"المركبات الشائعة":[["الصيغة الكيميائية للماء:","H₂O","HO₂","H₂O₂","OH"],["ملح الطعام هو:","كلوريد الصوديوم","كربونات الكالسيوم","كلوريد الكالسيوم","نترات الصوديوم"]]}},
+"علم الأحياء":{
+"الجهاز الدوري":{
+"القلب":[["عدد حجرات القلب البشري:","4","2","3","5"],["الدم الغني بالأكسجين يعود من الرئتين إلى:","الأذين الأيسر","الأذين الأيمن","البطين الأيمن","الكبد"]],
+"الأوعية الدموية":[["الأوعية التي تنقل الدم من القلب إلى الأعضاء:","الشرايين","الأوردة","الشعيرات اللمفية","القصبات"],["يتم تبادل المواد بين الدم والخلايا عبر:","الأوعية الشعرية","الشرايين","الأوردة","القلب"]]},
+"الهضم والتنفس":{
+"الهضم":[["يبدأ هضم النشاء في:","الفم","المعدة","الأمعاء الغليظة","الكبد"],["الكبد يفرز:","الصفراء","اللعاب","الأنسولين","العصارة المعدية"]],
+"التنفس":[["يتم تبادل الغازات في الرئتين عبر:","الحويصلات الرئوية","القصبة الهوائية","الحنجرة","البلعوم"],["الغاز اللازم للتنفس الخلوي:","الأكسجين","ثاني أكسيد الكربون","الآزوت","الهيدروجين"]]}},
+"اللغة العربية":{
+"النحو":{
+"كان وأخواتها":[["«كان» ترفع المبتدأ و… الخبر:","تنصب","ترفع","تجر","تجزم"],["إعراب «مجتهدًا» في: كان الطالبُ مجتهدًا:","خبر كان منصوب","حال منصوبة","مفعول به","نعت"]],
+"إنّ وأخواتها":[["«إنّ» تنصب المبتدأ و… الخبر:","ترفع","تنصب","تجر","تجزم"],["إعراب «العلمَ» في: إنّ العلمَ نورٌ:","اسم إنّ منصوب","مبتدأ مرفوع","فاعل","مفعول به"]]},
+"البلاغة":{
+"التشبيه":[["أركان التشبيه:","أربعة","اثنان","ثلاثة","خمسة"],["في «العلم كالنور في الهداية» أداة التشبيه:","الكاف","العلم","النور","الهداية"]],
+"الاستعارة":[["الاستعارة تشبيه حُذف منه:","أحد طرفيه","الأداة فقط","وجه الشبه فقط","الطرفان معًا"],["في «رأيتُ أسدًا يخطب» الاستعارة:","تصريحية","مكنية","تشبيه تمثيلي","كناية"]]}},
+"اللغة الإنكليزية":{
+"Grammar":{
+"Tenses":[["He ___ football yesterday.","played","plays","play","playing"],["I ___ a book now.","am reading","read","reads","have read"]],
+"Comparison":[["My brother is ___ than me.","taller","tall","tallest","more tall"],["She is the ___ student in the class.","best","good","better","well"]]},
+"Vocabulary":{
+"Everyday words":[["The opposite of “empty” is:","full","small","heavy","dry"],["A person who teaches is a:","teacher","doctor","driver","farmer"]]}},
+"اللغة الفرنسية":{
+"Grammaire":{
+"Les verbes":[["Je ___ élève.","suis","es","est","sommes"],["Nous ___ une maison.","avons","avez","ont","a"]],
+"Les articles":[["___ livre est sur la table.","Le","La","Les","Une"],["___ fille est petite.","La","Le","Un","Les"]]},
+"Vocabulaire":{
+"Les salutations":[["معنى Bonjour:","صباح الخير / مرحبًا","مع السلامة","شكرًا","عفوًا"],["معنى Merci:","شكرًا","من فضلك","آسف","مرحبًا"]]}},
+"التاريخ":{
+"العصور الوسطى":{
+"الحروب الصليبية":[["انتصر صلاح الدين الأيوبي على الصليبيين في معركة:","حطين","اليرموك","عين جالوت","ميسلون"],["تحرر بيت المقدس على يد صلاح الدين سنة:","583 هـ (1187م)","15 هـ","658 هـ","1920م"]],
+"المغول":[["سقطت بغداد بيد المغول سنة:","1258م","1187م","1453م","1920م"],["هُزم المغول في معركة عين جالوت بقيادة:","قطز","صلاح الدين","نور الدين","يوسف العظمة"]]},
+"التاريخ الحديث":{
+"الاستعمار والمقاومة":[["معركة ميسلون وقعت عام:","1920م","1925م","1946م","1948م"],["قائد معركة ميسلون:","يوسف العظمة","سلطان باشا الأطرش","إبراهيم هنانو","صالح العلي"]],
+"الثورة السورية الكبرى والجلاء":[["اندلعت الثورة السورية الكبرى عام:","1925م","1920م","1936م","1946م"],["جلاء الاستعمار الفرنسي عن سوريا تم في:","17 نيسان 1946","17 نيسان 1920","17 تموز 1946","17 نيسان 1936"]]}},
+"الجغرافيا":{
+"سوريا":{
+"التضاريس":[["أعلى قمة في سوريا:","جبل الشيخ","جبل قاسيون","جبل العرب","جبل الزاوية"],["تقع الجبال الساحلية السورية في الجهة:","الغربية","الشرقية","الجنوبية","الشمالية"]],
+"المياه":[["أطول نهر في سوريا:","الفرات","العاصي","بردى","اليرموك"],["البحيرة التي أقامها سد الفرات:","بحيرة الأسد","بحيرة قطينة","بحيرة الحولة","بحيرة طبريا"]]},
+"الوطن العربي":{
+"الموقع والمساحة":[["أكبر دولة عربية مساحةً:","الجزائر","السعودية","مصر","العراق"],["البحر الواقع بين شمال إفريقيا وأوروبا:","المتوسط","الأحمر","العربي","الأسود"]],
+"الممرات المائية":[["تربط قناة السويس بين:","المتوسط والأحمر","الأحمر والعربي","المتوسط والأسود","الأطلسي والمتوسط"],["مضيق باب المندب يصل البحر الأحمر بـ:","خليج عدن","البحر المتوسط","الخليج العربي","المحيط الأطلسي"]]}},
+"التربية الإسلامية":{
+"السيرة النبوية":{
+"الهجرة والغزوات":[["غزوة بدر وقعت في السنة:","2 هـ","1 هـ","8 هـ","10 هـ"],["أول مسجد بُني في الإسلام:","مسجد قباء","المسجد الأقصى","مسجد الكوفة","المسجد الأموي"]],
+"فتح مكة":[["وقع فتح مكة في السنة:","8 هـ","2 هـ","5 هـ","11 هـ"],["هاجر النبي ﷺ من مكة إلى:","المدينة المنورة","الطائف","الحبشة","القدس"]]},
+"الفقه والعبادات":{
+"الصلاة":[["عدد ركعات صلاة الظهر:","4","2","3","5"],["عدد ركعات صلاة المغرب:","3","2","4","1"]],
+"الصيام والزكاة":[["يجب صيام شهر:","رمضان","شعبان","محرم","رجب"],["مقدار زكاة المال:","ربع العشر (2.5%)","العشر","الخمس","النصف"]]}}
+};
+const M=(a,b,n)=>{D[n]={};for(const[s,k]of[[a,'الفيزياء'],[b,'الكيمياء']])for(const u in D[s])D[n][k+' — '+u]=D[s][u];delete D[a];delete D[b]};
+M('الفيزياء','الكيمياء','الفيزياء والكيمياء');
+D['علم الأحياء والأرض']=D['علم الأحياء'];delete D['علم الأحياء'];
+const IC={'الرياضيات':['📐','#bfdbfe'],'الفيزياء والكيمياء':['⚗️','#ddd6fe'],'علم الأحياء والأرض':['🧬','#bbf7d0'],'اللغة العربية':['📖','#fde68a'],'اللغة الإنكليزية':['🔤','#a5f3fc'],'اللغة الفرنسية':['🗼','#fbcfe8'],'التاريخ':['🏛️','#fed7aa'],'الجغرافيا':['🌍','#99f6e4'],'التربية الإسلامية':['🕌','#a7f3d0']};
+const HERO='<svg class="art" viewBox="0 0 160 120" aria-hidden="true"><rect x="20" y="30" width="120" height="76" rx="8" fill="#fff" opacity=".95"/><path d="M80 30v76" stroke="#0f766e" stroke-width="3"/><g stroke="#94a3b8" stroke-width="3" stroke-linecap="round"><path d="M32 50h38M32 62h38M32 74h30M92 50h38M92 62h38M92 74h30"/></g><circle cx="128" cy="26" r="14" fill="#fbbf24"/><path d="M122 26l5 5 9-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
+const $=s=>document.querySelector(s),app=$('#app');
+const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+function pool(s,u,l){const r=[];for(const a in D){if(s&&a!==s)continue;for(const b in D[a]){if(u&&b!==u)continue;for(const c in D[a][b]){if(l&&c!==l)continue;D[a][b][c].forEach(([q,k,...w])=>r.push({q,c:k,o:sh([k,...w]),tag:a+' › '+c}))}}}return r}
+function theme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('th',t)}catch(e){}}
+let t0=null;try{t0=localStorage.getItem('th')}catch(e){}
+theme(t0||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+let P={s:'',u:'',l:'',n:10,m:'p'},S;
+const opts=(a,v,all)=>`<option value="">${all}</option>`+a.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
+function home(){
+ const tot=pool('','','').length,av=pool(P.s,P.u,P.l).length,us=P.s?Object.keys(D[P.s]):[],ls=P.u?Object.keys(D[P.s][P.u]):[];
+ app.innerHTML=`<header class="hero"><div><h1>اختبارات تاسع — الأكاديمي الحديث</h1><p>بنك أسئلة الصف التاسع الأساسي · المنهاج السوري</p><span class="stat">${tot} سؤال · ${Object.keys(D).length} مواد</span></div>${HERO}<button class="tg" data-a="th" aria-label="تبديل الوضع">🌓</button></header>
+ <main><h2>اختر المادة</h2><div class="grid">
+ <button class="sub ${P.s?'':'on'}" data-a="sub" data-v=""><i style="background:#e2e8f0">✨</i><b>كل المواد</b><small>${tot} سؤال</small></button>
+ ${Object.keys(D).map(k=>`<button class="sub ${P.s===k?'on':''}" data-a="sub" data-v="${k}"><i style="background:${(IC[k]||['📘','#e2e8f0'])[1]}">${(IC[k]||['📘'])[0]}</i><b>${k}</b><small>${pool(k,'','').length} سؤال</small></button>`).join('')}</div>
+ <section class="card"><h2 style="margin-top:0">إعداد الاختبار</h2>
+ <label for="u">الوحدة</label><select id="u" ${P.s?'':'disabled'}>${opts(us,P.u,'كل الوحدات')}</select>
+ <label for="l">الدرس</label><select id="l" ${P.u?'':'disabled'}>${opts(ls,P.l,'كل الدروس')}</select>
+ <label>عدد الأسئلة</label><div class="seg">${[[5,'5'],[10,'10'],[20,'20'],[0,'الكل']].map(([v,t])=>`<button data-a="n" data-v="${v}" class="${P.n===v?'on':''}">${t}</button>`).join('')}</div>
+ <label>طريقة الاختبار</label><div class="seg"><button data-a="m" data-v="p" class="${P.m==='p'?'on':''}">تدريب: الإجابة فورًا</button><button data-a="m" data-v="e" class="${P.m==='e'?'on':''}">امتحان: النتيجة بالنهاية</button></div>
+ <p class="cnt">الأسئلة المتاحة: ${av}</p><button class="main" data-a="go" ${av?'':'disabled'}>ابدأ الاختبار</button></section></main>`;
+}
+function start(qs,m){S={qs,i:0,a:[],c:[],m};quiz();scrollTo(0,0)}
+function dotc(k){return S.m==='e'?(S.a[k]!=null?'sel':''):S.c[k]?(S.a[k]===S.qs[k].c?'ok':'no'):''}
+function quiz(){
+ const i=S.i,q=S.qs[i],n=S.qs.length,ex=S.m==='e',cf=S.c[i],sel=S.a[i];
+ const oc=o=>!ex&&cf?(o===q.c?'ok':o===sel?'no':''):(o===sel?'sel':'');
+ const lab=!ex&&!cf?'تأكيد الإجابة':i===n-1?'عرض النتيجة':'التالي';
+ app.innerHTML=`<main><div class="top"><button class="ic" data-a="quit" aria-label="خروج">✕</button><span>${q.tag}</span><span>${i+1} / ${n}</span></div>
+ <div class="bar"><i style="width:${(i+1)/n*100}%"></i></div>
+ <div class="dots">${S.qs.map((_,k)=>`<button class="dot ${k===i?'cur':''} ${dotc(k)}" data-a="jump" data-v="${k}">${k+1}</button>`).join('')}</div>
+ <div class="card"><p class="q">${q.q}</p>${q.o.map((o,k)=>`<button class="opt ${oc(o)}" data-a="opt" data-v="${k}">${o}</button>`).join('')}</div>
+ <div class="row"><button data-a="prev" ${i?'':'disabled'}>السابق</button><button class="main" data-a="next" ${!ex&&!cf&&sel==null?'disabled':''}>${lab}</button></div>
+ <p class="c"><button class="lnk" data-a="fin">إنهاء الاختبار وعرض النتيجة</button></p></main>`;
+}
+function result(){
+ const n=S.qs.length,ok=S.qs.filter((q,k)=>S.a[k]===q.c).length,p=Math.round(ok/n*100),C=339.3;
+ const bad=S.qs.map((q,k)=>[q,k]).filter(([q,k])=>S.a[k]!==q.c);
+ app.innerHTML=`<main><h2>نتيجة الاختبار</h2><div class="card"><svg class="ring" width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="54" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="70" cy="70" r="54" fill="none" stroke="var(--acc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p/100)}" transform="rotate(-90 70 70)"/><text x="70" y="80" text-anchor="middle">${p}%</text></svg>
+ <p class="msg">${p>=85?'ممتاز! 👏':p>=60?'جيد، تابع المراجعة 💪':'تحتاج مراجعة أكثر 📚'}</p><p class="cnt">${ok} صحيحة من ${n}</p></div>
+ ${bad.length?`<div class="card"><b>مراجعة الأخطاء</b>${bad.map(([q,k])=>`<div class="rv"><p>${q.q}</p><p class="bd">إجابتك: ${S.a[k]??'لم تُجب'}</p><p class="gd">الصحيحة: ${q.c}</p></div>`).join('')}</div>`:''}
+ <div class="acts">${bad.length?'<button data-a="rw">إعادة الأسئلة الخاطئة</button>':''}<button data-a="ra">إعادة الاختبار</button><button data-a="shr">شارك نتيجتك</button><button data-a="home">اختبار آخر</button></div></main>`;
+ S.p=p;S.ok=ok;
+}
+const rs=qs=>qs.map(q=>({...q,o:sh(q.o)}));
+const ACT={
+ th:()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark'),
+ sub:v=>{P.s=v;P.u=P.l='';home()},n:v=>{P.n=+v;home()},m:v=>{P.m=v;home()},
+ go:()=>{let q=sh(pool(P.s,P.u,P.l));if(P.n)q=q.slice(0,P.n);start(q,P.m)},
+ opt:v=>{if(S.m==='p'&&S.c[S.i])return;S.a[S.i]=S.qs[S.i].o[+v];quiz()},
+ next:()=>{if(S.m==='p'&&!S.c[S.i]){S.c[S.i]=1;quiz()}else if(S.i===S.qs.length-1)result();else{S.i++;quiz()}},
+ prev:()=>{S.i--;quiz()},jump:v=>{S.i=+v;quiz()},
+ quit:()=>{if(confirm('الخروج من الاختبار دون حفظ النتيجة؟'))home()},
+ fin:()=>{if(confirm('إنهاء الاختبار وعرض النتيجة؟'))result()},
+ rw:()=>start(rs(S.qs.filter((q,k)=>S.a[k]!==q.c)),S.m),
+ ra:()=>start(sh(rs(S.qs)),S.m),home:()=>home(),
+ shr:async()=>{const t=`حصلت على ${S.p}% في اختبارات تاسع — الأكاديمي الحديث (${S.ok} من ${S.qs.length})`;try{await navigator.share({text:t})}catch(e){try{await navigator.clipboard.writeText(t);alert('تم نسخ النتيجة')}catch(_){alert(t)}}}
+};
+app.onclick=e=>{const b=e.target.closest('[data-a]');if(b&&ACT[b.dataset.a])ACT[b.dataset.a](b.dataset.v)};
+app.onchange=e=>{if(e.target.id==='u'){P.u=e.target.value;P.l='';home()}else if(e.target.id==='l'){P.l=e.target.value;home()}};
+home();
+</script>
+</body>
+</html>
