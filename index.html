@@ -8,17 +8,18 @@
 :root{--bg:#f2f6fa;--card:#fff;--ink:#12213f;--mut:#5d6b84;--acc:#0f766e;--acc2:#e3f4f1;--ok:#15803d;--okb:#dcfce7;--bad:#b91c1c;--badb:#fee2e2;--line:#d8e0ea;color-scheme:light}
 [data-theme=dark]{--bg:#0e1626;--card:#17223a;--ink:#e8edf6;--mut:#9aa8c0;--acc:#5eead4;--acc2:#123a3c;--ok:#86efac;--okb:#12361f;--bad:#fca5a5;--badb:#4a1b1b;--line:#2b3856;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
-button,select{font:inherit;color:inherit}
+body{margin:0;padding-bottom:36px;background:var(--bg);color:var(--ink);font-family:Cairo,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+button,select,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px}
-button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 button:disabled{opacity:.45;cursor:not-allowed}
 .hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:28px 18px 34px;background:linear-gradient(135deg,#0f766e,#1d4ed8);color:#fff;border-radius:0 0 28px 28px}
 .hero h1{margin:0 0 4px;font-size:1.5rem;line-height:1.4}.hero p{margin:0 0 10px;opacity:.9}
 .stat{display:inline-block;background:#ffffff26;border-radius:20px;padding:2px 12px;font-size:.9rem}
 .art{width:120px;flex:none}
-.tg{position:absolute;top:10px;left:10px;background:#ffffff26;border:0;color:#fff;padding:6px 10px}
-main{max-width:720px;margin:0 auto;padding:18px 14px 40px}
+.top-btns{position:absolute;top:10px;left:10px;display:flex;gap:6px}
+.tg{background:#ffffff26;border:0;color:#fff;padding:6px 10px;border-radius:10px}
+main{max-width:760px;margin:0 auto;padding:18px 14px 40px}
 h2{font-size:1.1rem;margin:18px 0 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .sub{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:right;padding:12px;border-width:2px}
@@ -26,10 +27,12 @@ h2{font-size:1.1rem;margin:18px 0 10px}
 .sub small{color:var(--mut)}.sub.on{border-color:var(--acc);background:var(--acc2)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
 label{display:block;font-weight:600;margin:10px 0 4px}
-select{width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+select,input[type=text],input[type=number],input[type=password],textarea{width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+input[type=color]{width:50px;height:38px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--bg);cursor:pointer}
 .seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{flex:1;min-width:70px}
 .seg .on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .main{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700;padding:13px;width:100%}
+.danger{background:var(--bad);color:#fff;border-color:var(--bad)}
 [data-theme=dark] .main,[data-theme=dark] .seg .on{color:#06302e}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mut);font-size:.9rem}
 .ic{padding:4px 10px}
@@ -40,35 +43,90 @@ select{width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);b
 .q{font-size:1.2rem;font-weight:700;margin:4px 0 14px}
 .opt{display:block;width:100%;text-align:right;margin-bottom:10px;padding:13px 14px}
 .opt.sel{border-color:var(--acc);background:var(--acc2)}.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.no{border-color:var(--bad);background:var(--badb)}
-.row{display:flex;gap:10px}.row button{flex:1}.row .main{flex:2}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.row .main{flex:2}
 .c{text-align:center}.lnk{border:0;background:none;color:var(--mut);text-decoration:underline}
 .ring{display:block;margin:6px auto}.ring text{font:800 28px Cairo,Tahoma,sans-serif;fill:var(--ink)}
 .msg{text-align:center;font-weight:700;font-size:1.1rem}.cnt{text-align:center;color:var(--mut)}
 .rv{border-top:1px solid var(--line);padding:10px 0}.rv p{margin:2px 0}.bd{color:var(--bad)}.gd{color:var(--ok)}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.q-item{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;background:var(--bg)}
+.q-item b{display:block;margin-bottom:4px}
+.badge{display:inline-block;padding:2px 8px;border-radius:8px;font-size:.8rem;background:var(--acc2);color:var(--acc);margin-left:4px}
+/* شريط الإعلان */
+#ad-bar{position:fixed;bottom:0;left:0;right:0;z-index:9999;align-items:center;overflow:hidden;box-shadow:0 -2px 8px rgba(0,0,0,.2)}
+.ad-track{width:calc(100% - 34px);overflow:hidden;white-space:nowrap}
+#ad-bar-msg{display:inline-block;padding-right:100%;font-weight:700;animation:adMove linear infinite}
+@keyframes adMove{0%{transform:translateX(0)}100%{transform:translateX(100%)}}
+#ad-bar:hover #ad-bar-msg{animation-play-state:paused}
+#ad-bar-x{position:absolute;left:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:18px;line-height:1;padding:2px 6px}
 </style>
 </head>
 <body>
 <div id="app"></div>
+
+<div id="ad-bar" dir="rtl" style="display:none">
+  <div class="ad-track"><span id="ad-bar-msg"></span></div>
+  <button id="ad-bar-x" type="button" title="إخفاء">×</button>
+</div>
+
 <script src="data.js"></script>
 <script>
-if(typeof D==='undefined'||typeof SITE==='undefined'||typeof ICONS==='undefined'){document.getElementById('app').innerHTML='<p style="padding:20px">تعذّر تحميل ملف data.js. تأكد أنه موجود في المستودع باسم data.js بالضبط وأنه لا يحتوي خطأ في الكتابة.</p>';throw new Error('data.js problem');}
+// كلمة سر لوحة الأدمن
+const ADMIN_PASS = "Fgralihmd123";
+
+if(typeof D==='undefined'||typeof SITE==='undefined'||typeof ICONS==='undefined'){
+  document.getElementById('app').innerHTML='<p style="padding:20px">تعذّر تحميل ملف data.js.</p>';
+  throw new Error('data.js problem');
+}
+
+// تحميل التعديلات المؤقتة من ذاكرة المتصفح إن وجدت (للمعاينة الفورية للأدمن)
+let DATA_SITE = JSON.parse(localStorage.getItem('adm_site') || 'null') || JSON.parse(JSON.stringify(SITE));
+let DATA_ICONS = JSON.parse(localStorage.getItem('adm_icons') || 'null') || JSON.parse(JSON.stringify(ICONS));
+let DATA_D = JSON.parse(localStorage.getItem('adm_d') || 'null') || JSON.parse(JSON.stringify(D));
+let DATA_TICKER = JSON.parse(localStorage.getItem('adm_ticker') || 'null') || (typeof TICKER !== 'undefined' ? JSON.parse(JSON.stringify(TICKER)) : {
+  enabled: true,
+  text: "إعلان: بالتوفيق لجميع طلاب الصف التاسع — راجع دروسك جيدًا قبل الاختبار",
+  bgColor: "#0f766e",
+  textColor: "#ffffff",
+  fontSize: "12px",
+  height: "28px",
+  speedSec: 16,
+  closable: true
+});
+
+function renderTicker(){
+  const bar=document.getElementById("ad-bar"),msg=document.getElementById("ad-bar-msg"),btn=document.getElementById("ad-bar-x");
+  if(!DATA_TICKER || !DATA_TICKER.enabled || !DATA_TICKER.text){bar.style.display="none";return;}
+  bar.style.display="flex";
+  bar.style.height=DATA_TICKER.height||"28px";
+  bar.style.fontSize=DATA_TICKER.fontSize||"12px";
+  bar.style.background=DATA_TICKER.bgColor||"#0f766e";
+  bar.style.color=DATA_TICKER.textColor||"#ffffff";
+  btn.style.color=DATA_TICKER.textColor||"#ffffff";
+  btn.style.display=DATA_TICKER.closable===false?"none":"block";
+  msg.textContent=DATA_TICKER.text;
+  msg.style.animationDuration=(DATA_TICKER.speedSec||16)+"s";
+  btn.onclick=()=>{bar.style.display="none";};
+}
+renderTicker();
+
 const HERO='<svg class="art" viewBox="0 0 160 120" aria-hidden="true"><rect x="20" y="30" width="120" height="76" rx="8" fill="#fff" opacity=".95"/><path d="M80 30v76" stroke="#0f766e" stroke-width="3"/><g stroke="#94a3b8" stroke-width="3" stroke-linecap="round"><path d="M32 50h38M32 62h38M32 74h30M92 50h38M92 62h38M92 74h30"/></g><circle cx="128" cy="26" r="14" fill="#fbbf24"/><path d="M122 26l5 5 9-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
 const $=s=>document.querySelector(s),app=$('#app');
 const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
-function pool(s,u,l){const r=[];for(const a in D){if(s&&a!==s)continue;for(const b in D[a]){if(u&&b!==u)continue;for(const c in D[a][b]){if(l&&c!==l)continue;D[a][b][c].forEach(([q,k,...w])=>r.push({q,c:k,o:sh([k,...w]),tag:a+' › '+c}))}}}return r}
+function pool(s,u,l){const r=[];for(const a in DATA_D){if(s&&a!==s)continue;for(const b in DATA_D[a]){if(u&&b!==u)continue;for(const c in DATA_D[a][b]){if(l&&c!==l)continue;DATA_D[a][b][c].forEach(([q,k,...w])=>r.push({q,c:k,o:sh([k,...w]),tag:a+' › '+c}))}}}return r}
 function theme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('th',t)}catch(e){}}
 let t0=null;try{t0=localStorage.getItem('th')}catch(e){}
 theme(t0||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
-document.title=SITE.name;
+document.title=DATA_SITE.name;
 let P={s:'',u:'',l:'',n:10,m:'p'},S;
 const opts=(a,v,all)=>`<option value="">${all}</option>`+a.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
+
 function home(){
- const tot=pool('','','').length,av=pool(P.s,P.u,P.l).length,us=P.s?Object.keys(D[P.s]):[],ls=P.u?Object.keys(D[P.s][P.u]):[];
- app.innerHTML=`<header class="hero"><div><h1>${SITE.name}</h1><p>${SITE.subtitle}</p><span class="stat">${tot} سؤال · ${Object.keys(D).length} مواد</span></div>${HERO}<button class="tg" data-a="th" aria-label="تبديل الوضع">🌓</button></header>
+ const tot=pool('','','').length,av=pool(P.s,P.u,P.l).length,us=P.s?Object.keys(DATA_D[P.s]||{}):[],ls=(P.s&&P.u&&DATA_D[P.s][P.u])?Object.keys(DATA_D[P.s][P.u]):[];
+ app.innerHTML=`<header class="hero"><div><h1>${DATA_SITE.name}</h1><p>${DATA_SITE.subtitle}</p><span class="stat">${tot} سؤال · ${Object.keys(DATA_D).length} مواد</span></div>${HERO}<div class="top-btns"><button class="tg" data-a="adm" title="لوحة الإدارة">⚙️</button><button class="tg" data-a="th" aria-label="تبديل الوضع">🌓</button></div></header>
  <main><h2>اختر المادة</h2><div class="grid">
  <button class="sub ${P.s?'':'on'}" data-a="sub" data-v=""><i style="background:#e2e8f0">✨</i><b>كل المواد</b><small>${tot} سؤال</small></button>
- ${Object.keys(D).map(k=>`<button class="sub ${P.s===k?'on':''}" data-a="sub" data-v="${k}"><i style="background:${(ICONS[k]||['📘','#e2e8f0'])[1]}">${(ICONS[k]||['📘'])[0]}</i><b>${k}</b><small>${pool(k,'','').length} سؤال</small></button>`).join('')}</div>
+ ${Object.keys(DATA_D).map(k=>`<button class="sub ${P.s===k?'on':''}" data-a="sub" data-v="${k}"><i style="background:${(DATA_ICONS[k]||['📘','#e2e8f0'])[1]}">${(DATA_ICONS[k]||['📘'])[0]}</i><b>${k}</b><small>${pool(k,'','').length} سؤال</small></button>`).join('')}</div>
  <section class="card"><h2 style="margin-top:0">إعداد الاختبار</h2>
  <label for="u">الوحدة</label><select id="u" ${P.s?'':'disabled'}>${opts(us,P.u,'كل الوحدات')}</select>
  <label for="l">الدرس</label><select id="l" ${P.u?'':'disabled'}>${opts(ls,P.l,'كل الدروس')}</select>
@@ -76,6 +134,7 @@ function home(){
  <label>طريقة الاختبار</label><div class="seg"><button data-a="m" data-v="p" class="${P.m==='p'?'on':''}">تدريب: الإجابة فورًا</button><button data-a="m" data-v="e" class="${P.m==='e'?'on':''}">امتحان: النتيجة بالنهاية</button></div>
  <p class="cnt">الأسئلة المتاحة: ${av}</p><button class="main" data-a="go" ${av?'':'disabled'}>ابدأ الاختبار</button></section></main>`;
 }
+
 function start(qs,m){S={qs,i:0,a:[],c:[],m};quiz();scrollTo(0,0)}
 function dotc(k){return S.m==='e'?(S.a[k]!=null?'sel':''):S.c[k]?(S.a[k]===S.qs[k].c?'ok':'no'):''}
 function quiz(){
@@ -98,9 +157,208 @@ function result(){
  <div class="acts">${bad.length?'<button data-a="rw">إعادة الأسئلة الخاطئة</button>':''}<button data-a="ra">إعادة الاختبار</button><button data-a="shr">شارك نتيجتك</button><button data-a="home">اختبار آخر</button></div></main>`;
  S.p=p;S.ok=ok;
 }
+
+// ================= لوحة الأدمن =================
+let ADM = { tab: 'ticker', s: Object.keys(DATA_D)[0]||'', u: '', l: '' };
+function saveLocal(){
+  localStorage.setItem('adm_site', JSON.stringify(DATA_SITE));
+  localStorage.setItem('adm_icons', JSON.stringify(DATA_ICONS));
+  localStorage.setItem('adm_d', JSON.stringify(DATA_D));
+  localStorage.setItem('adm_ticker', JSON.stringify(DATA_TICKER));
+  document.title = DATA_SITE.name;
+  renderTicker();
+}
+function buildDataJsFile(){
+  return `// ===== ملف الإعدادات والأسئلة (تم توليده من لوحة الأدمن) =====\n\n` +
+    `const TICKER = ${JSON.stringify(DATA_TICKER, null, 2)};\n\n` +
+    `const SITE = ${JSON.stringify(DATA_SITE, null, 2)};\n\n` +
+    `const ICONS = ${JSON.stringify(DATA_ICONS, null, 2)};\n\n` +
+    `const D = ${JSON.stringify(DATA_D, null, 2)};\n`;
+}
+
+function adminPanel(){
+  const subs = Object.keys(DATA_D);
+  if(!DATA_D[ADM.s]) ADM.s = subs[0] || '';
+  const units = ADM.s ? Object.keys(DATA_D[ADM.s]) : [];
+  if(!units.includes(ADM.u)) ADM.u = units[0] || '';
+  const lessons = (ADM.s && ADM.u) ? Object.keys(DATA_D[ADM.s][ADM.u]) : [];
+  if(!lessons.includes(ADM.l)) ADM.l = lessons[0] || '';
+  const qs = (ADM.s && ADM.u && ADM.l) ? DATA_D[ADM.s][ADM.u][ADM.l] : [];
+
+  app.innerHTML = `<main>
+    <div class="top"><h2>⚙️ لوحة تحكم الأدمن</h2><button class="ic" data-a="home">العودة للموقع ✕</button></div>
+    <div class="seg" style="margin-bottom:12px">
+      <button data-a="atab" data-v="ticker" class="${ADM.tab==='ticker'?'on':''}">📢 الإعلان</button>
+      <button data-a="atab" data-v="site" class="${ADM.tab==='site'?'on':''}">🏫 الموقع</button>
+      <button data-a="atab" data-v="qs" class="${ADM.tab==='qs'?'on':''}">📚 المواد والأسئلة</button>
+      <button data-a="atab" data-v="export" class="${ADM.tab==='export'?'on':''}">💾 حفظ وريستارت</button>
+    </div>
+
+    ${ADM.tab==='ticker' ? `
+    <div class="card">
+      <h3 style="margin-top:0">إعدادات شريط الإعلان المتحرك</h3>
+      <label><input type="checkbox" id="tk_en" ${DATA_TICKER.enabled?'checked':''}> تفعيل شريط الإعلان في الموقع</label>
+      <label>نص الإعلان</label>
+      <input type="text" id="tk_txt" value="${(DATA_TICKER.text||'').replace(/"/g,'&quot;')}">
+      <div class="row" style="margin-top:10px">
+        <div><label>لون الخلفية</label><input type="color" id="tk_bg" value="${DATA_TICKER.bgColor||'#0f766e'}"></div>
+        <div><label>لون النص</label><input type="color" id="tk_tc" value="${DATA_TICKER.textColor||'#ffffff'}"></div>
+        <div><label>السرعة (ثواني)</label><input type="number" id="tk_sp" min="5" max="60" value="${DATA_TICKER.speedSec||16}"></div>
+      </div>
+      <label><input type="checkbox" id="tk_cl" ${DATA_TICKER.closable!==false?'checked':''}> السماح للزائر بإخفاء الشريط (زر ×)</label>
+      <button class="main" style="margin-top:12px" data-a="save_tk">تطبيق المعاينة</button>
+    </div>` : ''}
+
+    ${ADM.tab==='site' ? `
+    <div class="card">
+      <h3 style="margin-top:0">هوية الموقع</h3>
+      <label>اسم الموقع</label>
+      <input type="text" id="st_name" value="${(DATA_SITE.name||'').replace(/"/g,'&quot;')}">
+      <label>العنوان الفرعي</label>
+      <input type="text" id="st_sub" value="${(DATA_SITE.subtitle||'').replace(/"/g,'&quot;')}">
+      <button class="main" style="margin-top:12px" data-a="save_st">حفظ التعديل</button>
+    </div>` : ''}
+
+    ${ADM.tab==='qs' ? `
+    <div class="card">
+      <h3 style="margin-top:0">1. اختيار أو إضافة (مادة / وحدة / درس)</h3>
+      <label>المادة الحالية</label>
+      <div class="row">
+        <select id="adm_s">${subs.map(x=>`<option ${x===ADM.s?'selected':''}>${x}</option>`).join('')}</select>
+        <button data-a="add_s">+ مادة</button>
+        ${ADM.s?`<button class="danger" data-a="del_s">حذف</button>`:''}
+      </div>
+      <label>الوحدة الحالية</label>
+      <div class="row">
+        <select id="adm_u">${units.map(x=>`<option ${x===ADM.u?'selected':''}>${x}</option>`).join('')}</select>
+        <button data-a="add_u">+ وحدة</button>
+        ${ADM.u?`<button class="danger" data-a="del_u">حذف</button>`:''}
+      </div>
+      <label>الدرس الحالي</label>
+      <div class="row">
+        <select id="adm_l">${lessons.map(x=>`<option ${x===ADM.l?'selected':''}>${x}</option>`).join('')}</select>
+        <button data-a="add_l">+ درس</button>
+        ${ADM.l?`<button class="danger" data-a="del_l">حذف</button>`:''}
+      </div>
+    </div>
+
+    ${ADM.l ? `
+    <div class="card">
+      <h3 style="margin-top:0">2. إضافة سؤال جديد إلى (${ADM.l})</h3>
+      <label>نص السؤال</label><input type="text" id="nq_q" placeholder="اكتب السؤال هنا...">
+      <label style="color:var(--ok)">الإجابة الصحيحة</label><input type="text" id="nq_c" placeholder="الجواب الصحيح">
+      <label>خيار خاطئ 1</label><input type="text" id="nq_w1" placeholder="خيار خاطئ">
+      <label>خيار خاطئ 2</label><input type="text" id="nq_w2" placeholder="خيار خاطئ">
+      <label>خيار خاطئ 3</label><input type="text" id="nq_w3" placeholder="خيار خاطئ">
+      <button class="main" style="margin-top:12px" data-a="add_q">+ إضافة السؤال</button>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">3. الأسئلة الموجودة في هذا الدرس (${qs.length})</h3>
+      ${qs.map((item, idx)=>`
+        <div class="q-item">
+          <b>${idx+1}. ${item[0]}</b>
+          <div><span class="badge">✓ ${item[1]}</span> <small>${item.slice(2).join(' | ')}</small></div>
+          <button class="danger" style="margin-top:6px;padding:4px 10px;font-size:.85rem" data-a="del_q" data-v="${idx}">حذف السؤال</button>
+        </div>
+      `).join('') || '<p class="cnt">لا توجد أسئلة في هذا الدرس بعد.</p>'}
+    </div>` : ''}
+    ` : ''}
+
+    ${ADM.tab==='export' ? `
+    <div class="card">
+      <h3 style="margin-top:0">نشر التعديلات وريستارت الموقع</h3>
+      <p>لجعل التعديلات دائمة للجميع على GitHub، حمّل ملف <b>data.js</b> المحدّث وارفعه مكان القديم:</p>
+      <div class="row" style="margin-bottom:12px">
+        <button class="main" data-a="dl_js">⬇️ تحميل ملف data.js</button>
+        <button data-a="cp_js">📋 نسخ الكود</button>
+      </div>
+      <textarea id="js_out" rows="8" readonly dir="ltr">${buildDataJsFile()}</textarea>
+      <hr style="margin:16px 0;border:0;border-top:1px solid var(--line)">
+      <button class="danger" style="width:100%" data-a="full_restart">🔄 ريستارت كامل للموقع (مسح التعديلات المؤقتة وإعادة التحميل)</button>
+    </div>` : ''}
+  </main>`;
+}
+
 const rs=qs=>qs.map(q=>({...q,o:sh(q.o)}));
 const ACT={
  th:()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark'),
+ adm:()=>{
+   if(sessionStorage.getItem('is_adm')==='1'){adminPanel();return;}
+   const p = prompt('أدخل كلمة سر الأدمن:');
+   if(p === ADMIN_PASS){sessionStorage.setItem('is_adm','1');adminPanel();}
+   else if(p !== null){alert('كلمة السر غير صحيحة');}
+ },
+ atab:v=>{ADM.tab=v;adminPanel();},
+ save_tk:()=>{
+   DATA_TICKER = {
+     enabled: $('#tk_en').checked,
+     text: $('#tk_txt').value.trim(),
+     bgColor: $('#tk_bg').value,
+     textColor: $('#tk_tc').value,
+     fontSize: "12px",
+     height: "28px",
+     speedSec: +$('#tk_sp').value || 16,
+     closable: $('#tk_cl').checked
+   };
+   saveLocal(); alert('تم تحديث الشريط الإعلاني!');
+ },
+ save_st:()=>{
+   DATA_SITE.name = $('#st_name').value.trim() || DATA_SITE.name;
+   DATA_SITE.subtitle = $('#st_sub').value.trim();
+   saveLocal(); alert('تم حفظ اسم الموقع!');
+ },
+ add_s:()=>{
+   const name = prompt('اسم المادة الجديدة:'); if(!name) return;
+   const icon = prompt('أيقونة للمادة (إيموجي مثل 📘):', '📘') || '📘';
+   const color = prompt('لون خلفية الأيقونة (كود لون مثل #bfdbfe):', '#bfdbfe') || '#bfdbfe';
+   if(!DATA_D[name]) DATA_D[name] = {};
+   DATA_ICONS[name] = [icon, color];
+   ADM.s = name; saveLocal(); adminPanel();
+ },
+ del_s:()=>{if(confirm(`حذف مادة "${ADM.s}" بالكامل؟`)){delete DATA_D[ADM.s];delete DATA_ICONS[ADM.s];ADM.s='';saveLocal();adminPanel();}},
+ add_u:()=>{
+   const name = prompt('اسم الوحدة الجديدة:'); if(!name) return;
+   if(!DATA_D[ADM.s][name]) DATA_D[ADM.s][name] = {};
+   ADM.u = name; saveLocal(); adminPanel();
+ },
+ del_u:()=>{if(confirm(`حذف وحدة "${ADM.u}"؟`)){delete DATA_D[ADM.s][ADM.u];ADM.u='';saveLocal();adminPanel();}},
+ add_l:()=>{
+   const name = prompt('اسم الدرس الجديد:'); if(!name) return;
+   if(!DATA_D[ADM.s][ADM.u][name]) DATA_D[ADM.s][ADM.u][name] = [];
+   ADM.l = name; saveLocal(); adminPanel();
+ },
+ del_l:()=>{if(confirm(`حذف درس "${ADM.l}"؟`)){delete DATA_D[ADM.s][ADM.u][ADM.l];ADM.l='';saveLocal();adminPanel();}},
+ add_q:()=>{
+   const q=$('#nq_q').value.trim(), c=$('#nq_c').value.trim(), w1=$('#nq_w1').value.trim(), w2=$('#nq_w2').value.trim(), w3=$('#nq_w3').value.trim();
+   if(!q || !c || !w1 || !w2 || !w3){alert('يرجى تعبئة السؤال وجميع الخيارات الأربعة');return;}
+   DATA_D[ADM.s][ADM.u][ADM.l].push([q,c,w1,w2,w3]);
+   saveLocal(); adminPanel();
+ },
+ del_q:v=>{
+   if(confirm('حذف هذا السؤال؟')){DATA_D[ADM.s][ADM.u][ADM.l].splice(+v,1);saveLocal();adminPanel();}
+ },
+ dl_js:()=>{
+   const blob = new Blob([buildDataJsFile()], {type:'application/javascript;charset=utf-8'});
+   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'data.js'; a.click();
+ },
+ cp_js:()=>{
+   navigator.clipboard.writeText(buildDataJsFile()).then(()=>alert('تم نسخ كود data.js بالكامل! الصقه في ملف data.js على GitHub'));
+ },
+ full_restart:()=>{
+   if(confirm('هل تريد عمل ريستارت كامل للموقع ومسح التعديلات المؤقتة؟')){
+     try{
+       localStorage.removeItem('adm_site');
+       localStorage.removeItem('adm_icons');
+       localStorage.removeItem('adm_d');
+       localStorage.removeItem('adm_ticker');
+       sessionStorage.removeItem('is_adm');
+     }catch(e){}
+     const url = new URL(location.href);
+     url.searchParams.set('r', Date.now());
+     location.replace(url.toString());
+   }
+ },
  sub:v=>{P.s=v;P.u=P.l='';home()},n:v=>{P.n=+v;home()},m:v=>{P.m=v;home()},
  go:()=>{let q=sh(pool(P.s,P.u,P.l));if(P.n)q=q.slice(0,P.n);start(q,P.m)},
  opt:v=>{if(S.m==='p'&&S.c[S.i])return;S.a[S.i]=S.qs[S.i].o[+v];quiz()},
@@ -110,42 +368,17 @@ const ACT={
  fin:()=>{if(confirm('إنهاء الاختبار وعرض النتيجة؟'))result()},
  rw:()=>start(rs(S.qs.filter((q,k)=>S.a[k]!==q.c)),S.m),
  ra:()=>start(sh(rs(S.qs)),S.m),home:()=>home(),
- shr:async()=>{const t=`حصلت على ${S.p}% في ${SITE.name} (${S.ok} من ${S.qs.length})`;try{await navigator.share({text:t})}catch(e){try{await navigator.clipboard.writeText(t);alert('تم نسخ النتيجة')}catch(_){alert(t)}}}
+ shr:async()=>{const t=`حصلت على ${S.p}% في ${DATA_SITE.name} (${S.ok} من ${S.qs.length})`;try{await navigator.share({text:t})}catch(e){try{await navigator.clipboard.writeText(t);alert('تم نسخ النتيجة')}catch(_){alert(t)}}}
 };
 app.onclick=e=>{const b=e.target.closest('[data-a]');if(b&&ACT[b.dataset.a])ACT[b.dataset.a](b.dataset.v)};
-app.onchange=e=>{if(e.target.id==='u'){P.u=e.target.value;P.l='';home()}else if(e.target.id==='l'){P.l=e.target.value;home()}};
+app.onchange=e=>{
+  if(e.target.id==='u'){P.u=e.target.value;P.l='';home()}
+  else if(e.target.id==='l'){P.l=e.target.value;home()}
+  else if(e.target.id==='adm_s'){ADM.s=e.target.value;ADM.u='';ADM.l='';adminPanel()}
+  else if(e.target.id==='adm_u'){ADM.u=e.target.value;ADM.l='';adminPanel()}
+  else if(e.target.id==='adm_l'){ADM.l=e.target.value;adminPanel()}
+};
 home();
 </script>
 </body>
 </html>
-<div id="top-ticker" dir="rtl" style="display:none">
-  <div class="top-ticker-track">
-    <span id="top-ticker-text"></span>
-  </div>
-  <button id="top-ticker-close" type="button" aria-label="إخفاء" title="إخفاء">&times;</button>
-</div>
-<style>
-#top-ticker{position:fixed;bottom:0;right:0;left:0;width:100%;overflow:hidden;align-items:center;z-index:9999;border-top:1px solid var(--line)}
-.top-ticker-track{width:calc(100% - 32px);overflow:hidden;white-space:nowrap}
-#top-ticker-text{display:inline-block;padding-right:100%;animation:tickerRtl linear infinite;font-weight:600}
-#top-ticker:hover #top-ticker-text{animation-play-state:paused}
-@keyframes tickerRtl{0%{transform:translateX(0)}100%{transform:translateX(100%)}}
-#top-ticker-close{position:absolute;left:6px;top:50%;transform:translateY(-50%);background:transparent;border:0;padding:2px 6px;font-size:16px;line-height:1;opacity:.85}
-#top-ticker-close:hover{opacity:1}
-</style>
-<script>
-(function(){
-  const bar=document.getElementById('top-ticker'),txt=document.getElementById('top-ticker-text'),btn=document.getElementById('top-ticker-close');
-  if(typeof TICKER==='undefined'||!TICKER.enabled||!TICKER.text)return;
-  bar.style.display='flex';
-  bar.style.height=TICKER.height||'28px';
-  bar.style.fontSize=TICKER.fontSize||'12px';
-  bar.style.background=TICKER.bgColor||'#0f172a';
-  bar.style.color=TICKER.textColor||'#f8fafc';
-  btn.style.color=TICKER.textColor||'#f8fafc';
-  btn.style.display=TICKER.closable===false?'none':'block';
-  txt.textContent=TICKER.text;
-  txt.style.animationDuration=(TICKER.speedSec||18)+'s';
-  btn.onclick=()=>bar.style.display='none';
-})();
-</script>
