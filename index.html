@@ -118,3 +118,34 @@ home();
 </script>
 </body>
 </html>
+<div id="top-ticker" dir="rtl" style="display:none">
+  <div class="top-ticker-track">
+    <span id="top-ticker-text"></span>
+  </div>
+  <button id="top-ticker-close" type="button" aria-label="إخفاء" title="إخفاء">&times;</button>
+</div>
+<style>
+#top-ticker{position:fixed;bottom:0;right:0;left:0;width:100%;overflow:hidden;align-items:center;z-index:9999;border-top:1px solid var(--line)}
+.top-ticker-track{width:calc(100% - 32px);overflow:hidden;white-space:nowrap}
+#top-ticker-text{display:inline-block;padding-right:100%;animation:tickerRtl linear infinite;font-weight:600}
+#top-ticker:hover #top-ticker-text{animation-play-state:paused}
+@keyframes tickerRtl{0%{transform:translateX(0)}100%{transform:translateX(100%)}}
+#top-ticker-close{position:absolute;left:6px;top:50%;transform:translateY(-50%);background:transparent;border:0;padding:2px 6px;font-size:16px;line-height:1;opacity:.85}
+#top-ticker-close:hover{opacity:1}
+</style>
+<script>
+(function(){
+  const bar=document.getElementById('top-ticker'),txt=document.getElementById('top-ticker-text'),btn=document.getElementById('top-ticker-close');
+  if(typeof TICKER==='undefined'||!TICKER.enabled||!TICKER.text)return;
+  bar.style.display='flex';
+  bar.style.height=TICKER.height||'28px';
+  bar.style.fontSize=TICKER.fontSize||'12px';
+  bar.style.background=TICKER.bgColor||'#0f172a';
+  bar.style.color=TICKER.textColor||'#f8fafc';
+  btn.style.color=TICKER.textColor||'#f8fafc';
+  btn.style.display=TICKER.closable===false?'none':'block';
+  txt.textContent=TICKER.text;
+  txt.style.animationDuration=(TICKER.speedSec||18)+'s';
+  btn.onclick=()=>bar.style.display='none';
+})();
+</script>
